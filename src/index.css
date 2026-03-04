@@ -1,0 +1,112 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #1e293b;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #475569;
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #64748b;
+  }
+}
+
+/* ─── SVG Arrow animation ─────────────────────────────────────────── */
+@keyframes dashForward {
+  0%   { stroke-dashoffset: 300; opacity: 0; }
+  15%  { opacity: 1; }
+  85%  { opacity: 1; }
+  100% { stroke-dashoffset: 0;   opacity: 0.2; }
+}
+
+@keyframes dashReturn {
+  0%   { stroke-dashoffset: 0;    opacity: 0.2; }
+  15%  { opacity: 1; }
+  85%  { opacity: 1; }
+  100% { stroke-dashoffset: -300; opacity: 0; }
+}
+
+.arrow-forward {
+  stroke-dasharray: 300;
+  stroke-dashoffset: 300;
+  animation: dashForward 1.2s ease-in-out forwards;
+}
+
+.arrow-return {
+  stroke-dasharray: 300;
+  stroke-dashoffset: 0;
+  animation: dashReturn 1.2s ease-in-out forwards;
+}
+
+/* ─── Shard pulse animation ───────────────────────────────────────── */
+@keyframes shardActive {
+  0%, 100% { filter: drop-shadow(0 0 0px transparent); }
+  50%       { filter: drop-shadow(0 0 8px var(--shard-color, #6366f1)); }
+}
+
+.shard-pulse {
+  animation: shardActive 1.2s ease-in-out infinite;
+}
+
+/* ─── Dot grid animation for intro panel ─────────────────────────── */
+@keyframes dotFloat {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-4px); }
+}
+
+.dot-float {
+  animation: dotFloat 2s ease-in-out infinite;
+}
+
+/* ─── Tooltip override ────────────────────────────────────────────── */
+.visx-tooltip {
+  z-index: 9999 !important;
+  background: #1e293b !important;
+  border: 1px solid #334155 !important;
+  border-radius: 8px !important;
+  color: #e2e8f0 !important;
+  font-family: 'Inter', sans-serif !important;
+  font-size: 12px !important;
+  padding: 8px 12px !important;
+  pointer-events: none !important;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.4) !important;
+}
+
+/* ─── Range input styling ─────────────────────────────────────────── */
+input[type='range'] {
+  -webkit-appearance: none;
+  height: 6px;
+  border-radius: 3px;
+  background: #334155;
+  outline: none;
+  cursor: pointer;
+}
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #6366f1;
+  cursor: pointer;
+  border: 2px solid #818cf8;
+  transition: background 0.2s;
+}
+input[type='range']::-webkit-slider-thumb:hover {
+  background: #818cf8;
+}

@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install:*)",
+      "Bash(npx vite:*)",
+      "WebFetch(domain:towardsdatascience.com)",
+      "WebFetch(domain:medium.com)",
+      "WebSearch",
+      "WebFetch(domain:weaviate.io)",
+      "WebFetch(domain:yudhiesh.github.io)",
+      "WebFetch(domain:qdrant.tech)",
+      "WebFetch(domain:zilliz.com)",
+      "WebFetch(domain:github.com)",
+      "Bash(python3:*)",
+      "Bash(npm run:*)"
+    ]
+  }
+}
